@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | EcoVerde</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo"><a href="index.html">EcoVerde</a></div>
+        <nav class="nav-links">
+            <a href="catalog.html">Shop Now</a>
+            <a href="account.html">Account</a>
+            <a href="cart.html">Cart <span id="cart-count">(0)</span></a>
+        </nav>
+    </header>
+
+    <main class="content-page" style="text-align: center;">
+        <div style="max-width: 600px; margin: 4rem auto; background-color: white; padding: 3rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+            <span style="font-size: 4rem; color: var(--color-primary);">✅</span>
+            <h1>Order Confirmed!</h1>
+            <p>Thank you for shopping consciously with EcoVerde. Your order **\#EV-10029** has been placed and a confirmation email has been sent.</p>
+            
+            <hr style="margin: 2rem 0;">
+
+            <h2>Your Positive Impact</h2>
+            <p style="margin-bottom: 1rem;">This single purchase has contributed to:</p>
+            
+            <div class="impact-tracker-widget" style="background-color: var(--color-background); border-color: var(--color-secondary);">
+                <p class="impact-title" style="font-size: 1.2rem;">TOTAL ENVIRONMENTAL SAVINGS</p>
+                <p style="font-size: 1.5rem;">Plastic Reduced: <strong id="conf-plastic-reduced">0g</strong></p>
+                <p style="font-size: 1.5rem;">Carbon Offset: <strong id="conf-co2-saved">0 kg</strong></p>
+            </div>
+
+            <a href="account.html" class="cta-button primary" style="margin-top: 2rem;">View Order History</a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 EcoVerde. Consciously Built.</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const impactData = JSON.parse(localStorage.getItem('ecoverdeLastOrderImpact'));
+            if (impactData) {
+                document.getElementById('conf-plastic-reduced').textContent = `${(impactData.plastic * 1000).toFixed(0)}g`;
+                document.getElementById('conf-co2-saved').textContent = `${impactData.co2.toFixed(1)} kg`;
+            } else {
+                 // Fallback if user navigates directly
+                document.getElementById('conf-plastic-reduced').textContent = '120g';
+                document.getElementById('conf-co2-saved').textContent = '0.5 kg';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+/* Hero Section (index.html) - New layout with organic shapes */
+.hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem var(--spacing-md);
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two-column layout */
+    gap: 3rem;
+    align-items: center;
+}
+
+.hero-image-box {
+    background-color: var(--color-tertiary); /* Yellow box */
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--box-shadow-subtle);
+}
+
+.hero-image-box img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    mix-blend-mode: multiply; /* Optional: adds a slight color tint */
+}
+
+.hero-content {
+    background-color: var(--color-surface);
+    padding: 2.5rem;
+    border-radius: var(--border-radius-lg);
+    position: relative;
+    box-shadow: var(--box-shadow-subtle);
+}
+
+.hero-content h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--color-text);
+}
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--color-subtext);
+    margin: 1rem 0;
+}
+
+/* Buttons - Sharp and green */
+.cta-button {
+    padding: 0.8rem 2rem;
+    background-color: var(--color-primary); 
+    color: white !important; 
+    border-radius: 8px; /* Slightly more rounded */
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+/* Product Card - Focus on large image and colorful ring accents */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.product-card {
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--box-shadow-subtle);
+    border: none;
+    transition: transform 0.3s;
+}
+
+.product-card-image-wrapper {
+    background-color: var(--color-light-gray);
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--color-light-gray);
+    position: relative;
+    /* Circular accent shapes *Conceptual* - CSS required to draw this */
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background-color: transparent;
+}
+
+.card-body {
+    padding: 1.5rem;
+    text-align: left; /* Text aligns left in the new design */
+}
+
+.card-body h3 {
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+}
+
+.card-tag {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+/* Impact Tracker Widget (Product/Cart) - Clean box, green focus */
+.impact-tracker-widget {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-light-gray);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+.impact-tracker-widget strong {
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+/* Trust & Transparency (Commitment/Ethos) Sections */
+.trust-section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: 2rem;
+}
+.trust-item {
+    background-color: var(--color-surface);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow-subtle);
+    border-left: 5px solid var(--color-primary);
+}

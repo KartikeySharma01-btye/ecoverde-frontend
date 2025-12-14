@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | EcoVerde</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <style>
+        .account-layout { display: flex; gap: 3rem; }
+        .account-nav { width: 200px; }
+        .account-nav a { display: block; padding: 0.8rem 0; border-bottom: 1px solid var(--color-light-gray); }
+        .account-content { flex: 1; }
+        @media (max-width: 768px) { .account-layout { flex-direction: column; } .account-nav { width: 100%; } }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo"><a href="index.html">EcoVerde</a></div>
+        <nav class="nav-links">
+            <a href="catalog.html">Shop Now</a>
+            <a href="cart.html">Cart <span id="cart-count">(0)</span></a>
+        </nav>
+    </header>
+
+    <main class="content-page">
+        <h1>Welcome, Conscious Buyer!</h1>
+        
+        <div class="account-layout">
+            <aside class="account-nav">
+                <a href="#profile">Profile & Security</a>
+                <a href="#orders">Order History</a>
+                <a href="#wishlist">Eco Wishlist</a>
+                <a href="#addresses">Saved Addresses</a>
+                <a href="#" style="color: var(--color-danger);">Logout</a>
+            </aside>
+            
+            <section class="account-content">
+                <h2 id="profile">Profile & Security</h2>
+                <form class="form-container" style="box-shadow: none; padding: 0;">
+                    <input type="text" placeholder="Name" value="Alex Smith">
+                    <input type="email" placeholder="Email" value="alex.smith@example.com" disabled>
+                    <button class="cta-button primary">Update Profile</button>
+                </form>
+
+                <h2 id="orders" style="margin-top: 3rem;">Order History</h2>
+                <div style="background-color: white; padding: 1rem; border-radius: 4px; border: 1px solid var(--color-light-gray);">
+                    <p><strong>Order \#EV-10029</strong> - Date: 12/15/2025 - Total: $54.99 - <a href="#">Details</a></p>
+                    <p style="font-size: 0.9em; color: var(--color-secondary);">Impact Saved: 250g Plastic, 1.2kg $\text{CO}_2$</p>
+                    <hr style="margin: 0.5rem 0;">
+                    <p><strong>Order \#EV-10028</strong> - Date: 11/20/2025 - Total: $19.99 - <a href="#">Details</a></p>
+                </div>
+                
+                <h2 id="wishlist" style="margin-top: 3rem;">Eco Wishlist</h2>
+                <p>You currently have 3 items on your wishlist. Start saving your favorite sustainable products!</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 EcoVerde. Consciously Built.</p>
+    </footer>
+</body>
+</html>

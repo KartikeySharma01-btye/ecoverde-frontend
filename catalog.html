@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalog | EcoVerde</title>
+    <link rel="icon" href="assets/img/ecoverde-leaf.svg" type="image/svg+xml"> 
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <img src="assets/img/ecoverde-leaf.svg" alt="EcoVerde Logo" width="24" height="24"> 
+            <a href="index.html">EcoVerde</a>
+        </div>
+        <nav class="nav-links">
+            <a href="catalog.html">Shop</a>
+            <a href="ethos.html">Ethos</a>
+            <a href="account.html">Account</a>
+            <a href="cart.html" title="Cart"><span style="font-size: 1.2rem;">🛒</span> <span id="cart-count">(0)</span></a> 
+            <a href="#" title="Search"><span style="font-size: 1.2rem;">🔍</span></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="catalog-header content-page">
+            <h1 style="color: var(--color-primary);">Discover Our Conscious Collection</h1>
+            <p style="font-size: 1.1rem; color: var(--color-subtext);">Every item is verified for planetary and ethical impact. Find your sustainable swaps.</p>
+        </section>
+
+        <section class="content-page" style="padding-top: 0;">
+            <div class="filter-bar" style="display: flex; gap: 1rem; align-items: center; background-color: var(--color-surface); padding: 1rem; border-radius: 8px; box-shadow: var(--box-shadow-subtle);">
+                <label for="sort-by" style="color: var(--color-text); font-weight: 500;">Sort By:</label>
+                <select id="sort-by" style="padding: 0.6rem; border-radius: 6px; border: 1px solid var(--color-light-gray); background-color: var(--color-surface);">
+                    <option value="default">Default</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="impact-desc">Highest Impact</option>
+                </select>
+                <input type="text" id="search-input" placeholder="Search products..." style="flex-grow: 1; max-width: 300px; margin: 0; padding: 0.6rem;">
+            </div>
+        </section>
+
+        <section class="product-list content-page">
+            <div class="product-grid" id="product-grid-container">
+                <p id="loading-message" style="grid-column: 1 / -1; text-align: center;">Loading the sustainable catalog...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 EcoVerde. Sustainable Shopping, Transparently.</p>
+    </footer>
+    
+    <script type="module" src="assets/js/app.js"></script>
+    <script>
+        // The DOMContentLoaded listener in app.js handles the initial rendering via handleCatalogFilters()
+        // No inline script is needed here, as the app.js is structured to auto-run on the catalog page.
+    </script>
+</body>
+</html>

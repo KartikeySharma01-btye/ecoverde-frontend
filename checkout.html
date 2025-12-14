@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | EcoVerde</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo"><a href="index.html">EcoVerde</a></div>
+        <nav class="nav-links">
+            <a href="catalog.html">Shop Now</a>
+            <a href="cart.html">Cart <span id="cart-count">(0)</span></a>
+        </nav>
+    </header>
+
+    <main class="content-page">
+        <h1>Secure Checkout</h1>
+        
+        <div style="display: flex; gap: 2rem; align-items: flex-start;">
+            <section style="flex: 2;">
+                <h2>1. Shipping Information</h2>
+                <form id="checkout-form">
+                    <input type="email" placeholder="Email Address (for order confirmation)" required>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="text" placeholder="Address Line 1" required>
+                    <input type="text" placeholder="City" required>
+                    <input type="text" placeholder="Postal Code" required>
+                    <input type="text" placeholder="Country" required>
+                    
+                    <h2>2. Payment Simulation</h2>
+                    <p style="margin-bottom: 1rem;">**This is a payment simulation only. No real transactions will occur.**</p>
+                    <input type="text" placeholder="Card Number (XXXX XXXX XXXX 4242)" required>
+                    <input type="text" placeholder="MM/YY" required style="width: 48%; display: inline-block; margin-right: 4%;">
+                    <input type="text" placeholder="CVV" required style="width: 48%; display: inline-block;">
+                    
+                    <button type="submit" class="cta-button primary" style="width: 100%; margin-top: 1rem;">Complete Conscious Order</button>
+                </form>
+            </section>
+
+            <aside class="cart-summary" style="flex: 1;">
+                 <h2>Order Summary</h2>
+                <p>Subtotal: <span id="summary-subtotal">$0.00</span></p>
+                <p>Shipping: <span id="summary-shipping">$5.00</span></p>
+                <hr style="margin: 0.5rem 0;">
+                <h3>Total: <span id="summary-total">$5.00</span></h3>
+                
+                <div class="impact-tracker-widget" style="margin-top: 1.5rem;">
+                    <p class="impact-title">Impact of This Order:</p>
+                    <p>Plastic Reduced: <strong id="checkout-plastic-reduced">0g</strong></p>
+                    <p>Carbon Offset: <strong id="checkout-co2-saved">0 kg</strong></p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2025 EcoVerde. Consciously Built.</p>
+    </footer>
+    <script type="module">
+        import { cart, saveCart } from './assets/js/app.js';
+
+        // Placeholder impact data for checkout summary
+        let mockPlastic = 0;
+        let mockCo2 = 0;
+        let mockSubtotal = 0;
+        const shipping = 5.00;
+
+        // Calculate mock impact and totals from cart
+        cart.forEach(item => {
+            mockPlastic += item.impactMetrics.plasticReducedKg * item.quantity;
+            mockCo2 += item.impactMetrics.co2SavedKg * item.quantity;
+            mockSubtotal += item.price * item.quantity;
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+             // Update Summary
+            document.getElementById('summary-subtotal').textContent = `$${mockSubtotal.toFixed(2)}`;
+            document.getElementById('summary-shipping').textContent = `$${shipping.toFixed(2)}`;
+            document.getElementById('summary-total').textContent = `$${(mockSubtotal + shipping).toFixed(2)}`;
+            
+             // Update Impact
+            document.getElementById('checkout-plastic-reduced').textContent = `${(mockPlastic * 1000).toFixed(0)}g`;
+            document.getElementById('checkout-co2-saved').textContent = `${mockCo2.toFixed(1)} kg`;
+
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                localStorage.setItem('ecoverdeLastOrderImpact', JSON.stringify({ plastic: mockPlastic, co2: mockCo2 }));
+                localStorage.removeItem('ecoverdeCart'); // Clear cart on simulated success
+                saveCart(); // Updates the count
+                alert('Order Placed Successfully! (Simulation)');
+                window.location.href = 'order-confirmation.html';
+            });
+        });
+    </script>
+    <script src="order-confirmation.html"></script> </body>
+</html>
